@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipStyle — Online Clothing &amp; Fashion Store</title>
+  <meta name="description"
+    content="Shop men's and women's clothing, ethnic kurtas, denim jackets, hoodies, and footwear with Cash on Delivery and easy returns. Built strictly with 2 files: HTML and CSS." />
+  <meta property="og:title" content="FlipStyle — Online Clothing &amp; Fashion Store" />
+  <meta property="og:description"
+    content="Shop men's and women's clothing, ethnic kurtas, denim jackets, hoodies, and footwear." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body id="top">
+  <!-- Pure CSS State Machine: Cart Drawer & Selected Clothing Items (Zero JavaScript) -->
+  <input type="checkbox" id="cart-toggle" class="sr-only" aria-label="Open shopping cart" />
+  <input type="checkbox" id="item-denim" class="sr-only item-check" />
+  <input type="checkbox" id="item-kurta" class="sr-only item-check" />
+  <input type="checkbox" id="item-hoodie" class="sr-only item-check" />
+  <input type="checkbox" id="item-sneakers" class="sr-only item-check" />
+  <input type="checkbox" id="item-shirt" class="sr-only item-check" />
+  <input type="checkbox" id="item-chinos" class="sr-only item-check" />
+
+  <!-- Pure CSS Category Filters -->
+  <input type="radio" name="fashion-cat" id="cat-all" class="sr-only" checked />
+  <input type="radio" name="fashion-cat" id="cat-men" class="sr-only" />
+  <input type="radio" name="fashion-cat" id="cat-women" class="sr-only" />
+  <input type="radio" name="fashion-cat" id="cat-footwear" class="sr-only" />
+
+  <!-- =================================================================== -->
+  <!-- Top Header (Flipkart-inspired Royal Blue Bar · 3-Zone Contract)     -->
+  <!-- =================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">FlipStyle</a>
+
+      <nav class="primary-nav" aria-label="Primary categories">
+        <a href="#catalog" class="nav-link">Top Deals</a>
+        <a href="#catalog" class="nav-link">Men</a>
+        <a href="#catalog" class="nav-link">Women</a>
+        <a href="#assurances" class="nav-link">Returns</a>
+      </nav>
+
+      <div class="header-action">
+        <label for="cart-toggle" class="cart-trigger">
+          <span>Cart</span>
+          <span class="cart-count" aria-live="polite"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Flipkart-Style Fashion Category Strip & Hero Campaign -->
+    <section class="hero-section">
+      <div class="container">
+        <!-- Category Quick-Filter Strip -->
+        <div class="category-strip" role="group" aria-label="Filter clothing by category">
+          <label for="cat-all" class="cat-pill cat-all-tab">All Fashion</label>
+          <label for="cat-men" class="cat-pill cat-men-tab">Men's Wear</label>
+          <label for="cat-women" class="cat-pill cat-women-tab">Women's Ethnic</label>
+          <label for="cat-footwear" class="cat-pill cat-footwear-tab">Footwear</label>
+        </div>
+
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <p class="hero-kicker">End of Season Fashion Sale · Up to 50% Off</p>
+            <h1 class="hero-title">Everyday styles built for Indian weather.</h1>
+            <p class="hero-subtitle">
+              Explore washed denim jackets, hand-block cotton kurtas, heavyweight hoodies, and
+              court sneakers with instant Cash on Delivery and 10-day easy size exchange.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-buy">Shop Top Deals</a>
+              <a href="#assurances" class="btn-outline">Delivery &amp; Returns</a>
+            </div>
+            <dl class="hero-perks">
+              <div>
+                <dt>Delivery</dt>
+                <dd>Free Over ₹499</dd>
+              </div>
+              <div>
+                <dt>Payment</dt>
+                <dd>Cash on Delivery</dd>
+              </div>
+              <div>
+                <dt>Exchange</dt>
+                <dd>10 Days Easy</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-media">
+            <img src="src/assets/images/clothing_hero_banner_1796151269858.jpg"
+              alt="Curated clothing collection with indigo denim jacket, white linen shirt, beige kurta, and leather sneakers"
+              referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Flipkart-Style Clothing Product Catalog Grid -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Best Sellers · Fashion Archive</p>
+            <h2 class="section-title">Trending Clothing &amp; Footwear</h2>
+          </div>
+          <p class="section-note">Select a category above or open any item for sizes &amp; fabric details.</p>
+        </div>
+
+        <div class="product-grid">
+          <!-- Product 1: Men's Denim Jacket -->
+          <article class="product-card" data-category="men">
+            <a href="#view-denim" class="card-media-link" aria-label="View Indigo Washed Denim Jacket">
+              <div class="card-media">
+                <img src="src/assets/images/clothing_mens_denim_jacket_1796151270675.jpg"
+                  alt="Classic Indigo Washed Cotton Denim Trucker Jacket" referrerpolicy="no-referrer" />
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-brand">Roadster Studio · Men</p>
+              <h3 class="card-title">
+                <a href="#view-denim">Indigo Washed Denim Jacket</a>
+              </h3>
+              <p class="card-rating">4.5 ★ · 1,840 ratings</p>
+              <div class="card-pricing">
+                <span class="price-now">₹1,899</span>
+                <span class="price-mrp">₹3,499</span>
+                <span class="price-off">46% off</span>
+              </div>
+              <p class="card-delivery">Free delivery · Sizes S to XL</p>
+              <div class="card-actions">
+                <label for="item-denim" class="btn-cart btn-cart-denim">
+                  <span class="txt-default">Add to Cart</span>
+                  <span class="txt-added">In Cart</span>
+                </label>
+                <a href="#view-denim" class="btn-buy-sm">Buy Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Women's Block-Print Kurta -->
+          <article class="product-card" data-category="women">
+            <a href="#view-kurta" class="card-media-link" aria-label="View Hand-Block Cotton Kurta">
+              <div class="card-media">
+                <img src="src/assets/images/clothing_womens_kurta_set_1796151270618.jpg"
+                  alt="Women's Ivory and Cobalt Hand-Block Printed Cotton Kurta" referrerpolicy="no-referrer" />
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-brand">Anouk Craft · Women</p>
+              <h3 class="card-title">
+                <a href="#view-kurta">Hand-Block Cotton Kurta</a>
+              </h3>
+              <p class="card-rating">4.6 ★ · 2,110 ratings</p>
+              <div class="card-pricing">
+                <span class="price-now">₹1,249</span>
+                <span class="price-mrp">₹2,499</span>
+                <span class="price-off">50% off</span>
+              </div>
+              <p class="card-delivery">Free delivery · 100% Pure Cotton</p>
+              <div class="card-actions">
+                <label for="item-kurta" class="btn-cart btn-cart-kurta">
+                  <span class="txt-default">Add to Cart</span>
+                  <span class="txt-added">In Cart</span>
+                </label>
+                <a href="#view-kurta" class="btn-buy-sm">Buy Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Heavyweight Fleece Hoodie -->
+          <article class="product-card" data-category="men">
+            <a href="#view-hoodie" class="card-media-link" aria-label="View Heavyweight Cotton Hoodie">
+              <div class="card-media">
+                <img src="src/assets/images/clothing_oversized_hoodie_1796151270887.jpg"
+                  alt="Heavyweight Charcoal Cotton Oversized Hoodie" referrerpolicy="no-referrer" />
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-brand">HRX Urban · Men</p>
+              <h3 class="card-title">
+                <a href="#view-hoodie">Heavyweight Fleece Hoodie</a>
+              </h3>
+              <p class="card-rating">4.4 ★ · 980 ratings</p>
+              <div class="card-pricing">
+                <span class="price-now">₹1,499</span>
+                <span class="price-mrp">₹2,799</span>
+                <span class="price-off">46% off</span>
+              </div>
+              <p class="card-delivery">Free delivery · 400 GSM Fleece</p>
+              <div class="card-actions">
+                <label for="item-hoodie" class="btn-cart btn-cart-hoodie">
+                  <span class="txt-default">Add to Cart</span>
+                  <span class="txt-added">In Cart</span>
+                </label>
+                <a href="#view-hoodie" class="btn-buy-sm">Buy Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4: Leather Court Sneakers -->
+          <article class="product-card" data-category="footwear">
+            <a href="#view-sneakers" class="card-media-link" aria-label="View Leather Court Sneakers">
+              <div class="card-media">
+                <img src="src/assets/images/clothing_casual_sneakers_1796151272029.jpg"
+                  alt="Minimalist White and Royal Blue Leather Low-Top Sneakers" referrerpolicy="no-referrer" />
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-brand">CourtClub · Footwear</p>
+              <h3 class="card-title">
+                <a href="#view-sneakers">Leather Court Sneakers</a>
+              </h3>
+              <p class="card-rating">4.7 ★ · 3,420 ratings</p>
+              <div class="card-pricing">
+                <span class="price-now">₹2,199</span>
+                <span class="price-mrp">₹3,999</span>
+                <span class="price-off">45% off</span>
+              </div>
+              <p class="card-delivery">Free delivery · UK 6 to UK 11</p>
+              <div class="card-actions">
+                <label for="item-sneakers" class="btn-cart btn-cart-sneakers">
+                  <span class="txt-default">Add to Cart</span>
+                  <span class="txt-added">In Cart</span>
+                </label>
+                <a href="#view-sneakers" class="btn-buy-sm">Buy Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5: Pure Linen Casual Shirt -->
+          <article class="product-card" data-category="men">
+            <a href="#view-shirt" class="card-media-link" aria-label="View Pure Linen Casual Shirt">
+              <div class="card-media">
+                <img src="src/assets/images/clothing_linen_shirt_1796151272166.jpg"
+                  alt="Sage Olive Pure Linen Long Sleeve Button Down Shirt" referrerpolicy="no-referrer" />
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-brand">Marks &amp; Loom · Men</p>
+              <h3 class="card-title">
+                <a href="#view-shirt">Pure Linen Casual Shirt</a>
+              </h3>
+              <p class="card-rating">4.5 ★ · 1,320 ratings</p>
+              <div class="card-pricing">
+                <span class="price-now">₹1,599</span>
+                <span class="price-mrp">₹2,899</span>
+                <span class="price-off">45% off</span>
+              </div>
+              <p class="card-delivery">Free delivery · Breathable Linen</p>
+              <div class="card-actions">
+                <label for="item-shirt" class="btn-cart btn-cart-shirt">
+                  <span class="txt-default">Add to Cart</span>
+                  <span class="txt-added">In Cart</span>
+                </label>
+                <a href="#view-shirt" class="btn-buy-sm">Buy Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6: Tailored Tapered Chinos (Custom Garment Flat-Lay SVG) -->
+          <article class="product-card" data-category="men">
+            <a href="#view-chinos" class="card-media-link" aria-label="View Tailored Tapered Chinos">
+              <div class="card-media card-media-svg">
+                <svg viewBox="0 0 400 300" class="garment-svg" role="img"
+                  aria-label="Illustration of Khaki Tailored Tapered Chinos">
+                  <rect width="400" height="300" fill="#e9ebef" />
+                  <!-- Waistband -->
+                  <path d="M138 44 H262 L266 64 H134 Z" fill="#c2b29b" stroke="#52525b" stroke-width="1.4" />
+                  <!-- Belt loops -->
+                  <rect x="150" y="44" width="6" height="20" fill="#a89882" stroke="#52525b" stroke-width="1" />
+                  <rect x="197" y="44" width="6" height="20" fill="#a89882" stroke="#52525b" stroke-width="1" />
+                  <rect x="244" y="44" width="6" height="20" fill="#a89882" stroke="#52525b" stroke-width="1" />
+                  <!-- Left and Right Chino Legs -->
+                  <path d="M134 64 L126 128 L142 260 H182 L198 130 L202 130 L218 260 H258 L274 128 L266 64 Z"
+                    fill="#d2c4ae" stroke="#52525b" stroke-width="1.4" />
+                  <!-- Fly & Pocket stitching -->
+                  <path d="M200 64 V114 Q200 122 194 126" fill="none" stroke="#6b645b" stroke-width="1.1" />
+                  <path d="M136 74 Q152 96 144 124" fill="none" stroke="#6b645b" stroke-width="1.1" />
+                  <path d="M264 74 Q248 96 256 124" fill="none" stroke="#6b645b" stroke-width="1.1" />
+                  <!-- Hem cuffs -->
+                  <line x1="142" y1="248" x2="182" y2="248" stroke="#6b645b" stroke-width="1.1" />
+                  <line x1="218" y1="248" x2="258" y2="248" stroke="#6b645b" stroke-width="1.1" />
+                </svg>
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-brand">Wrogn Basics · Men</p>
+              <h3 class="card-title">
+                <a href="#view-chinos">Tailored Tapered Chinos</a>
+              </h3>
+              <p class="card-rating">4.3 ★ · 860 ratings</p>
+              <div class="card-pricing">
+                <span class="price-now">₹1,199</span>
+                <span class="price-mrp">₹2,299</span>
+                <span class="price-off">48% off</span>
+              </div>
+              <p class="card-delivery">Free delivery · Stretch Twill</p>
+              <div class="card-actions">
+                <label for="item-chinos" class="btn-cart btn-cart-chinos">
+                  <span class="txt-default">Add to Cart</span>
+                  <span class="txt-added">In Cart</span>
+                </label>
+                <a href="#view-chinos" class="btn-buy-sm">Buy Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Flipkart-Style Buyer Assurances & Delivery Promises -->
+    <section id="assurances" class="assurance-section">
+      <div class="container assurance-grid">
+        <div class="assurance-item">
+          <h3>01. 100% Original Brands</h3>
+          <p>Direct sourcing from verified apparel mills with batch quality checks before dispatch.</p>
+        </div>
+        <div class="assurance-item">
+          <h3>02. Cash on Delivery</h3>
+          <p>Pay in cash or UPI at your doorstep across 19,000+ serviceable pin codes nationwide.</p>
+        </div>
+        <div class="assurance-item">
+          <h3>03. 10-Day Easy Returns</h3>
+          <p>Instant size replacement or zero-fee pickup if the garment fit does not match expectations.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 4: Marketplace Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">FlipStyle</p>
+        <p class="footer-copy">
+          Online clothing and footwear marketplace built using only 2 files: index.html and style.css.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="#catalog">Men's Clothing</a></li>
+          <li><a href="#catalog">Women's Ethnic</a></li>
+          <li><a href="#catalog">Casual Footwear</a></li>
+          <li><a href="#checkout">Express Checkout</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Customer Care</p>
+        <ul class="footer-links">
+          <li><a href="#assurances">Cash on Delivery</a></li>
+          <li><a href="#assurances">10-Day Return Policy</a></li>
+          <li><a href="#assurances">Size &amp; Fit Guide</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 FlipStyle Fashion Retail. Pure HTML5 &amp; CSS3.</p>
+      <p>Verified Apparel Marketplace</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- Slide-Over Shopping Cart Drawer (Pure CSS via #cart-toggle)         -->
+  <!-- =================================================================== -->
+  <label for="cart-toggle" class="cart-backdrop" aria-hidden="true"></label>
+
+  <aside class="cart-drawer" aria-label="My Shopping Cart">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">My Cart</h2>
+        <p class="drawer-sub">Free delivery unlocked on orders over ₹499</p>
+      </div>
+      <label for="cart-toggle" class="drawer-close">Close</label>
+    </div>
+
+    <div class="drawer-body">
+      <div class="cart-empty">
+        <p class="cart-empty-title">Your FlipStyle cart is empty!</p>
+        <p class="cart-empty-copy">Add clothing or sneakers from the catalog to get started.</p>
+        <label for="cart-toggle" class="btn-buy">Shop Now</label>
+      </div>
+
+      <div class="cart-list">
+        <div class="cart-row row-denim">
+          <img src="/src/assets/images/clothing_mens_denim_jacket_1796151270675.jpg" alt="Indigo Washed Denim Jacket"
+            referrerpolicy="no-referrer" />
+          <div class="cart-row-info">
+            <p class="cart-row-title">Indigo Washed Denim Jacket</p>
+            <p class="cart-row-meta">Size: L · Roadster Studio</p>
+            <div class="cart-row-bottom">
+              <span class="cart-row-price">₹1,899</span>
+              <label for="item-denim" class="cart-remove">Remove</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-row row-kurta">
+          <img src="/src/assets/images/clothing_womens_kurta_set_1796151270618.jpg" alt="Hand-Block Cotton Kurta"
+            referrerpolicy="no-referrer" />
+          <div class="cart-row-info">
+            <p class="cart-row-title">Hand-Block Cotton Kurta</p>
+            <p class="cart-row-meta">Size: M · Anouk Craft</p>
+            <div class="cart-row-bottom">
+              <span class="cart-row-price">₹1,249</span>
+              <label for="item-kurta" class="cart-remove">Remove</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-row row-hoodie">
+          <img src="/src/assets/images/clothing_oversized_hoodie_1796151270887.jpg" alt="Heavyweight Fleece Hoodie"
+            referrerpolicy="no-referrer" />
+          <div class="cart-row-info">
+            <p class="cart-row-title">Heavyweight Fleece Hoodie</p>
+            <p class="cart-row-meta">Size: L · HRX Urban</p>
+            <div class="cart-row-bottom">
+              <span class="cart-row-price">₹1,499</span>
+              <label for="item-hoodie" class="cart-remove">Remove</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-row row-sneakers">
+          <img src="/src/assets/images/clothing_casual_sneakers_1796151272029.jpg" alt="Leather Court Sneakers"
+            referrerpolicy="no-referrer" />
+          <div class="cart-row-info">
+            <p class="cart-row-title">Leather Court Sneakers</p>
+            <p class="cart-row-meta">Size: UK 9 · CourtClub</p>
+            <div class="cart-row-bottom">
+              <span class="cart-row-price">₹2,199</span>
+              <label for="item-sneakers" class="cart-remove">Remove</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-row row-shirt">
+          <img src="/src/assets/images/clothing_linen_shirt_1796151272166.jpg" alt="Pure Linen Casual Shirt"
+            referrerpolicy="no-referrer" />
+          <div class="cart-row-info">
+            <p class="cart-row-title">Pure Linen Casual Shirt</p>
+            <p class="cart-row-meta">Size: M · Marks &amp; Loom</p>
+            <div class="cart-row-bottom">
+              <span class="cart-row-price">₹1,599</span>
+              <label for="item-shirt" class="cart-remove">Remove</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-row row-chinos">
+          <div class="cart-svg-thumb" aria-hidden="true">32</div>
+          <div class="cart-row-info">
+            <p class="cart-row-title">Tailored Tapered Chinos</p>
+            <p class="cart-row-meta">Waist: 32 · Wrogn Basics</p>
+            <div class="cart-row-bottom">
+              <span class="cart-row-price">₹1,199</span>
+              <label for="item-chinos" class="cart-remove">Remove</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Items in Cart</span>
+        <span class="cart-count-plain"></span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Charges</span>
+        <span class="free-text">FREE</span>
+      </div>
+      <a href="#checkout" class="btn-buy btn-full">Place Order</a>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- Product Quick View & Size Selector Modals (Pure CSS :target)        -->
+  <!-- =================================================================== -->
+  <div id="view-denim" class="modal-overlay" role="dialog" aria-labelledby="t-denim">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close"></a>
+    <div class="modal-card">
+      <div class="modal-media">
+        <img src="/src/assets/images/clothing_mens_denim_jacket_1796151270675.jpg" alt="Indigo Washed Denim Jacket"
+          referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <p class="card-brand">Roadster Studio · Men</p>
+          <a href="#catalog" class="drawer-close">Close</a>
+        </div>
+        <h2 id="t-denim" class="modal-title">Indigo Washed Denim Jacket</h2>
+        <div class="card-pricing">
+          <span class="price-now">₹1,899</span>
+          <span class="price-mrp">₹3,499</span>
+          <span class="price-off">46% off</span>
+        </div>
+        <p class="modal-copy">
+          12 oz enzyme-washed 100% cotton denim with antique copper shank buttons, dual chest
+          flap pockets, and side welt pockets.
+        </p>
+        <div class="size-selector">
+          <span class="size-label">Select Size</span>
+          <div class="size-options">
+            <label><input type="radio" name="size-denim" /><span>S</span></label>
+            <label><input type="radio" name="size-denim" checked /><span>M</span></label>
+            <label><input type="radio" name="size-denim" /><span>L</span></label>
+            <label><input type="radio" name="size-denim" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-denim" class="btn-cart btn-cart-denim">
+            <span class="txt-default">Add to Cart</span>
+            <span class="txt-added">In Cart — Remove</span>
+          </label>
+          <a href="#checkout" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-kurta" class="modal-overlay" role="dialog" aria-labelledby="t-kurta">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close"></a>
+    <div class="modal-card">
+      <div class="modal-media">
+        <img src="/src/assets/images/clothing_womens_kurta_set_1796151270618.jpg" alt="Hand-Block Cotton Kurta"
+          referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <p class="card-brand">Anouk Craft · Women</p>
+          <a href="#catalog" class="drawer-close">Close</a>
+        </div>
+        <h2 id="t-kurta" class="modal-title">Hand-Block Cotton Kurta</h2>
+        <div class="card-pricing">
+          <span class="price-now">₹1,249</span>
+          <span class="price-mrp">₹2,499</span>
+          <span class="price-off">50% off</span>
+        </div>
+        <p class="modal-copy">
+          Jaipur hand-block printed breathable cambric cotton kurta featuring a Mandarin collar,
+          three-quarter sleeves, and loop-button placket.
+        </p>
+        <div class="size-selector">
+          <span class="size-label">Select Size</span>
+          <div class="size-options">
+            <label><input type="radio" name="size-kurta" /><span>XS</span></label>
+            <label><input type="radio" name="size-kurta" checked /><span>S</span></label>
+            <label><input type="radio" name="size-kurta" /><span>M</span></label>
+            <label><input type="radio" name="size-kurta" /><span>L</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-kurta" class="btn-cart btn-cart-kurta">
+            <span class="txt-default">Add to Cart</span>
+            <span class="txt-added">In Cart — Remove</span>
+          </label>
+          <a href="#checkout" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-hoodie" class="modal-overlay" role="dialog" aria-labelledby="t-hoodie">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close"></a>
+    <div class="modal-card">
+      <div class="modal-media">
+        <img src="/src/assets/images/clothing_oversized_hoodie_1796151270887.jpg" alt="Heavyweight Fleece Hoodie"
+          referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <p class="card-brand">HRX Urban · Men</p>
+          <a href="#catalog" class="drawer-close">Close</a>
+        </div>
+        <h2 id="t-hoodie" class="modal-title">Heavyweight Fleece Hoodie</h2>
+        <div class="card-pricing">
+          <span class="price-now">₹1,499</span>
+          <span class="price-mrp">₹2,799</span>
+          <span class="price-off">46% off</span>
+        </div>
+        <p class="modal-copy">
+          400 GSM brushed loop-back French terry pullover with double-lined hood, metal aglets,
+          and structured rib-knit cuffs.
+        </p>
+        <div class="size-selector">
+          <span class="size-label">Select Size</span>
+          <div class="size-options">
+            <label><input type="radio" name="size-hoodie" /><span>S</span></label>
+            <label><input type="radio" name="size-hoodie" /><span>M</span></label>
+            <label><input type="radio" name="size-hoodie" checked /><span>L</span></label>
+            <label><input type="radio" name="size-hoodie" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-hoodie" class="btn-cart btn-cart-hoodie">
+            <span class="txt-default">Add to Cart</span>
+            <span class="txt-added">In Cart — Remove</span>
+          </label>
+          <a href="#checkout" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-sneakers" class="modal-overlay" role="dialog" aria-labelledby="t-sneakers">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close"></a>
+    <div class="modal-card">
+      <div class="modal-media">
+        <img src="/src/assets/images/clothing_casual_sneakers_1796151272029.jpg" alt="Leather Court Sneakers"
+          referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <p class="card-brand">CourtClub · Footwear</p>
+          <a href="#catalog" class="drawer-close">Close</a>
+        </div>
+        <h2 id="t-sneakers" class="modal-title">Leather Court Sneakers</h2>
+        <div class="card-pricing">
+          <span class="price-now">₹2,199</span>
+          <span class="price-mrp">₹3,999</span>
+          <span class="price-off">45% off</span>
+        </div>
+        <p class="modal-copy">
+          Full-grain white leather uppers with cobalt heel tab, perforated toe box, and cushioned
+          cup-sole construction for all-day walking comfort.
+        </p>
+        <div class="size-selector">
+          <span class="size-label">Select UK Size</span>
+          <div class="size-options">
+            <label><input type="radio" name="size-sneakers" /><span>UK 7</span></label>
+            <label><input type="radio" name="size-sneakers" /><span>UK 8</span></label>
+            <label><input type="radio" name="size-sneakers" checked /><span>UK 9</span></label>
+            <label><input type="radio" name="size-sneakers" /><span>UK 10</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-sneakers" class="btn-cart btn-cart-sneakers">
+            <span class="txt-default">Add to Cart</span>
+            <span class="txt-added">In Cart — Remove</span>
+          </label>
+          <a href="#checkout" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-shirt" class="modal-overlay" role="dialog" aria-labelledby="t-shirt">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close"></a>
+    <div class="modal-card">
+      <div class="modal-media">
+        <img src="/src/assets/images/clothing_linen_shirt_1796151272166.jpg" alt="Pure Linen Casual Shirt"
+          referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <p class="card-brand">Marks &amp; Loom · Men</p>
+          <a href="#catalog" class="drawer-close">Close</a>
+        </div>
+        <h2 id="t-shirt" class="modal-title">Pure Linen Casual Shirt</h2>
+        <div class="card-pricing">
+          <span class="price-now">₹1,599</span>
+          <span class="price-mrp">₹2,899</span>
+          <span class="price-off">45% off</span>
+        </div>
+        <p class="modal-copy">
+          100% long-staple flax linen shirt pre-washed for softness with mother-of-pearl buttons
+          and regular relaxed fit.
+        </p>
+        <div class="size-selector">
+          <span class="size-label">Select Size</span>
+          <div class="size-options">
+            <label><input type="radio" name="size-shirt" /><span>S</span></label>
+            <label><input type="radio" name="size-shirt" checked /><span>M</span></label>
+            <label><input type="radio" name="size-shirt" /><span>L</span></label>
+            <label><input type="radio" name="size-shirt" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-shirt" class="btn-cart btn-cart-shirt">
+            <span class="txt-default">Add to Cart</span>
+            <span class="txt-added">In Cart — Remove</span>
+          </label>
+          <a href="#checkout" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-chinos" class="modal-overlay" role="dialog" aria-labelledby="t-chinos">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close"></a>
+    <div class="modal-card">
+      <div class="modal-media card-media-svg">
+        <svg viewBox="0 0 400 300" class="garment-svg" aria-hidden="true">
+          <rect width="400" height="300" fill="#e9ebef" />
+          <path d="M138 44 H262 L266 64 H134 Z" fill="#c2b29b" stroke="#52525b" stroke-width="1.4" />
+          <path d="M134 64 L126 128 L142 260 H182 L198 130 L202 130 L218 260 H258 L274 128 L266 64 Z" fill="#d2c4ae"
+            stroke="#52525b" stroke-width="1.4" />
+        </svg>
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <p class="card-brand">Wrogn Basics · Men</p>
+          <a href="#catalog" class="drawer-close">Close</a>
+        </div>
+        <h2 id="t-chinos" class="modal-title">Tailored Tapered Chinos</h2>
+        <div class="card-pricing">
+          <span class="price-now">₹1,199</span>
+          <span class="price-mrp">₹2,299</span>
+          <span class="price-off">48% off</span>
+        </div>
+        <p class="modal-copy">
+          98% combed cotton with 2% elastane twill chinos offering crisp tailored drape and
+          all-day mobility.
+        </p>
+        <div class="size-selector">
+          <span class="size-label">Select Waist</span>
+          <div class="size-options">
+            <label><input type="radio" name="size-chinos" /><span>30</span></label>
+            <label><input type="radio" name="size-chinos" checked /><span>32</span></label>
+            <label><input type="radio" name="size-chinos" /><span>34</span></label>
+            <label><input type="radio" name="size-chinos" /><span>36</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-chinos" class="btn-cart btn-cart-chinos">
+            <span class="txt-default">Add to Cart</span>
+            <span class="txt-added">In Cart — Remove</span>
+          </label>
+          <a href="#checkout" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- Express Checkout & Cash on Delivery Modal (Pure CSS :target)        -->
+  <!-- =================================================================== -->
+  <div id="checkout" class="modal-overlay" role="dialog" aria-labelledby="checkout-title">
+    <a href="#catalog" class="modal-backdrop" aria-label="Close checkout"></a>
+    <div class="checkout-card">
+      <div class="modal-top">
+        <p class="card-brand">FlipStyle Express Checkout</p>
+        <a href="#catalog" class="drawer-close">Cancel</a>
+      </div>
+      <h2 id="checkout-title" class="modal-title">Delivery Address &amp; Payment</h2>
+      <p class="checkout-sub">Free delivery on orders above ₹499 · Cash on Delivery available</p>
+
+      <form action="#order-confirmed" method="get" class="checkout-form">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="c-name">Full Name</label>
+            <input id="c-name" type="text" required placeholder="Sanket Rajbhar" />
+          </div>
+          <div class="form-field">
+            <label for="c-phone">10-Digit Mobile Number</label>
+            <input id="c-phone" type="tel" required placeholder="9876543210" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="c-address">House No., Building, Street</label>
+          <input id="c-address" type="text" required placeholder="Flat 402, Green Park Residency, MG Road" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="c-city">City &amp; State</label>
+            <input id="c-city" type="text" required placeholder="Mumbai, Maharashtra" />
+          </div>
+          <div class="form-field">
+            <label for="c-pin">PIN Code</label>
+            <input id="c-pin" type="text" required placeholder="400001" />
+          </div>
+        </div>
+
+        <fieldset class="payment-fieldset">
+          <legend>Payment Options</legend>
+          <label class="radio-option">
+            <input type="radio" name="pay" value="cod" checked />
+            <span>Cash on Delivery (Pay at doorstep via Cash / UPI)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="pay" value="upi" />
+            <span>UPI / Debit Card (Instant Confirmation)</span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn-buy btn-full">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- Order Confirmation Receipt (Pure CSS :target)                       -->
+  <!-- =================================================================== -->
+  <div id="order-confirmed" class="modal-overlay" role="dialog" aria-labelledby="ok-title">
+    <a href="#top" class="modal-backdrop" aria-label="Return to home"></a>
+    <div class="checkout-card">
+      <p class="card-brand">FlipStyle Order Receipt</p>
+      <h2 id="ok-title" class="modal-title">Order #FS-8492 Confirmed — Preparing Shipment</h2>
+      <p class="checkout-sub">
+        Your fashion order is packed for dispatch. Delivery partner details will be sent via SMS
+        within 24 hours.
+      </p>
+      <dl class="receipt-specs">
+        <div>
+          <dt>Order ID</dt>
+          <dd>#FS-8492</dd>
+        </div>
+        <div>
+          <dt>Estimated Delivery</dt>
+          <dd>2–3 Business Days</dd>
+        </div>
+        <div>
+          <dt>Return Policy</dt>
+          <dd>10-Day Free Exchange</dd>
+        </div>
+      </dl>
+      <a href="#top" class="btn-buy btn-full">Continue Shopping</a>
+    </div>
+  </div>
+</body>
+
+</html>
